@@ -1,4 +1,4 @@
-# SäkerhetSnabben Offline 2.8.0
+# SäkerhetSnabben Offline 2.8.1
 
 Mobilanpassad app för brandlarm: kundobjekt, arbetsorder, brandlarmsprotokoll (BL401) och detektorregister. Appen körs lokalt i webbläsaren utan konto eller ChatGPT-inloggning.
 
@@ -217,3 +217,11 @@ Reglerna i appen är jämförda med SBF 110:8 (januari 2017) avsnitt 11.5.3 och 
 - Nytt test, `node test-shell-consistency.cjs`: kontrollerar att service workerns och skalets fillistor är lika, att alla filer finns, att sidorna bara laddar filer som sparas offline och att versionsnumret är detsamma överallt.
 - Övningsläget startar säkert även när appen laddas från offlinecachen. Tidigare kunde det ibland stanna med ett fel om PDF-biblioteket.
 - Cacheversion 33.
+
+### Version 2.8.1 – finputsning
+
+- Hopfällbara rubriker på objektkortet och statusknappen uppe till höger har större pekytor på telefon och surfplatta.
+- Provningsformuläret säger direkt om objektet saknar öppen arbetsorder, i stället för först när man sparar.
+- Import av säkerhetskopia laddar om arbetsytan en gång i stället för två.
+- Objektmallen (CSV) laddas ner säkert även på långsamma enheter.
+- Cacheversion 34.

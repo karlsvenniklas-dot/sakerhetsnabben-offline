@@ -5,3 +5,6 @@
 .job-card{border:1px solid #dce4e8;border-radius:12px;background:#fff;padding:18px;margin:12px 0}.job-card strong{font-size:16px}.import-grid input,.import-grid textarea,#completion-panel textarea{width:100%;box-sizing:border-box;font:inherit;border:1px solid #bdcbd2;border-radius:8px;padding:12px;margin-top:6px;background:white;color:#102c3b}.customer-details{display:grid;grid-template-columns:minmax(110px,1fr) 2fr;gap:10px}.customer-details dt{font-weight:600}.customer-details dd{margin:0;overflow-wrap:anywhere}#customer-card>button{display:block;margin:10px 0}#completion-panel button{margin:8px}#import-preview details{white-space:normal;min-width:240px}.import-table select,.import-table input{font:inherit;padding:8px;max-width:180px}
 
 #detectors-panel{margin:24px 0}#detectors-panel summary{cursor:pointer;padding:14px 0}#detectors-panel>details{margin:18px 0}#detectors-panel textarea{display:block;width:100%;box-sizing:border-box;font:inherit;padding:12px}#det-preview{max-height:260px}#det-list{max-height:680px;overflow:auto}#det-edit[hidden]{display:none}
+
+/* Touch targets: at least 44 px for collapsible headings and the status pill. */
+.field-hub summary,.service-hub summary,#customer-card summary{padding:11px 0;cursor:pointer}#connection{min-height:44px}.field-hub table select,#customer-card table select{min-height:40px}
