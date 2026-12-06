@@ -1,4 +1,4 @@
-# SäkerhetSnabben Offline 2.8.1
+# SäkerhetSnabben Offline 2.9.0
 
 Mobilanpassad app för brandlarm: kundobjekt, arbetsorder, brandlarmsprotokoll (BL401) och detektorregister. Appen körs lokalt i webbläsaren utan konto eller ChatGPT-inloggning.
 
@@ -225,3 +225,12 @@ Reglerna i appen är jämförda med SBF 110:8 (januari 2017) avsnitt 11.5.3 och 
 - Import av säkerhetskopia laddar om arbetsytan en gång i stället för två.
 - Objektmallen (CSV) laddas ner säkert även på långsamma enheter.
 - Cacheversion 34.
+
+### Version 2.9.0 – Brandlarm CAD inbyggt
+
+- Brandlarm CAD (rita serviceritning, orienteringsritning, BL 401 och kontroll) finns som egen sida, `cad.html`, och öppnas från översikten med knappen Brandlarm CAD. Pilen uppe till vänster i CAD går tillbaka till SäkerhetSnabben.
+- CAD fungerar offline. PDF-läsningen i CAD använder PDF.js 3.11.174 (`cad-pdf.min.js`, `cad-pdf.worker.min.js`, Apache 2.0, se pdfjs-LICENSE.txt) eftersom vektorläsningen av CAD-ritade PDF-filer är byggd för den versionen.
+- CAD-projekt sparas för sig i webbläsaren (databasen `blcad`) och ingår inte i SäkerhetSnabbens säkerhetskopia. Använd Säkerhetskopia och Spara projektfil under Projekt i CAD.
+- Exempelprojektet från originalet är borttaget här eftersom det bygger på en verklig byggnad. CAD startar med ett tomt projekt.
+- Molnsynk och andra funktioner som bara finns när CAD körs som artifact i Claude är inte tillgängliga här.
+- Cacheversion 35.

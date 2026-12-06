@@ -28,6 +28,17 @@ for (const page of ['index.html', 'workspace.html']) {
   }
 }
 
+// Brandlarm CAD is built in: cached, reachable from the overview, no internet needed, no example customer drawing.
+const cad = read('cad.html');
+for (const file of ['./cad.html', './cad-pdf.min.js', './cad-pdf.worker.min.js']) assert.ok(swFiles.includes(file), file + ' sparas inte offline');
+assert.ok(cad.includes('<meta name="sn-offline-app" content="v1">'), 'cad.html saknar appmarkeringen som installationen kräver');
+const cadExternal = (cad.match(/https?:\/\/[^"' )<>\\]+/g) || []).filter((url) => !url.startsWith('http://schemas.openxmlformats.org/'));
+assert.deepEqual(cadExternal, [], 'cad.html hämtar något från internet');
+assert.ok(cad.includes("var b='./cad-';"), 'CAD läser inte PDF-biblioteket från appens egna filer');
+assert.ok(!/demo\.jpg|Campus/.test(cad), 'exempelprojektet med verklig byggnad ska inte ligga i repot');
+assert.ok(cad.includes('id="bApp" href="./"'), 'CAD saknar väg tillbaka till SäkerhetSnabben');
+assert.ok(index.includes('id="open-cad"') && shell.includes("$('open-cad').onclick"), 'översikten saknar knappen till Brandlarm CAD');
+
 // One version number everywhere.
 const version = readme.match(/^# SäkerhetSnabben Offline (\d+\.\d+\.\d+)/)[1];
 assert.ok(index.includes('SäkerhetSnabben Offline · ' + version + ' ·'), 'index.html visar en annan version än README');
